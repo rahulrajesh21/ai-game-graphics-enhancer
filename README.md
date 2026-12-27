@@ -69,6 +69,6 @@ The repaints move small things about, so only light and colour are learned from 
 | `example` | A page that runs it on the training frames |
 | `experiments/detail` | A bigger model meant to add detail. On streets it had not seen, bikes and small people turned to mush and the picture changed too much as the view moved, so it is not used. Its close-up pictures (86 MB) are not in the repository. |
 
-## Rights
+## Licence
 
-No licence has been chosen for this repository yet: you can read it here, but all rights are reserved. The repaints in `training/pairs` were made with [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), which its makers release under Apache 2.0. That model is not included.
+[MIT](LICENSE): the code, the weights and the pictures. The repaints in `training/pairs` were made with [Z-Image Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo), which its makers release under Apache 2.0. That model is not included.
