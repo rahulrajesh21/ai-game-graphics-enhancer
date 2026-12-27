@@ -1,6 +1,12 @@
-# AI Enhancer
+# AI Game Graphics Enhancer
 
-A small neural network that gives a real-time three.js game light and colour closer to a night photograph. It was made for the New Tokyo map of World Circuit, a browser driving game, and trained on that game's own frames.
+An AI that makes a browser game look closer to a real night photograph, live, while you play. It is a small neural network for three.js games that corrects the light, contrast and colour of every frame.
+
+![The same two frames of a driving game in Tokyo at night, without and with the enhancer: with it, contrast is stronger and signs and tail lights are brighter](docs/before-after.jpg)
+
+*Left: the game. Right: the same frame with the enhancer. Both frames were among the pictures it was trained on. The change is meant to be gentle: look at the signs, the tail lights and the road.*
+
+It was made for the New Tokyo map of World Circuit, a browser driving game, and trained on that game's own frames.
 
 It looks at a small copy of each frame (160 pixels high) and answers with a coarse grid of colour changes. The full-size picture is recoloured by that grid and never redrawn, so signs, lettering and edges stay sharp.
 
@@ -25,10 +31,14 @@ The page shows frames of the game with a switch for the enhancer. These are pict
 
 ## Use it in a game
 
+```bash
+npm install github:rahulrajesh21/ai-game-graphics-enhancer
+```
+
 ```js
 import { EffectPass } from 'postprocessing';
-import { EnhancerEffect } from 'ai-enhancer';
-import weights from 'ai-enhancer/weights/enhancer.bin?url';      // Vite; otherwise the address you serve the file from
+import { EnhancerEffect } from 'ai-game-graphics-enhancer';
+import weights from 'ai-game-graphics-enhancer/weights/enhancer.bin?url';      // Vite; otherwise the address you serve the file from
 
 const enhancer = new EnhancerEffect({ url: weights });
 composer.addPass(new EffectPass(camera, toneMapping, enhancer)); // last, after tone mapping
@@ -40,6 +50,10 @@ enhancer.hold = true;  // stops at once, for a scene it was not trained on
 `onLevel(level)` is called every frame with how strongly it works, from 0 to 1.
 
 ## Train it
+
+![One frame three times: the game, the enhancer's result, and the photo-like repaint it learned from](docs/how-it-learned.jpg)
+
+An image model repaints frames of the game as photographs. That takes about half a minute a picture, far too slow for a game, so the small network learns the light and colour of the repaints and applies them live.
 
 You need Python with `torch`, `numpy` and `Pillow`. It uses the graphics chip of a Mac or an NVIDIA card when there is one.
 
@@ -66,6 +80,7 @@ The repaints move small things about, so only light and colour are learned from 
 | `src/enhancer.js` | The network and the effect, as WebGL shaders |
 | `weights` | `enhancer.bin` for the browser, `enhancer.pt` for PyTorch |
 | `training` | The 22 pairs of pictures, the repainting script and the training script |
+| `docs` | The pictures on this page |
 | `example` | A page that runs it on the training frames |
 | `experiments/detail` | A bigger model meant to add detail. On streets it had not seen, bikes and small people turned to mush and the picture changed too much as the view moved, so it is not used. Its close-up pictures (86 MB) are not in the repository. |
 

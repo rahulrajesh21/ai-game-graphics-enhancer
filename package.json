@@ -1,5 +1,5 @@
 {
-  "name": "ai-enhancer",
+  "name": "ai-game-graphics-enhancer",
   "version": "0.1.0",
   "private": true,
   "description": "A small neural network that gives a real-time three.js game the light and colour of a photograph",
