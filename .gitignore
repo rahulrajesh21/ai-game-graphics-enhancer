@@ -1,0 +1,8 @@
+node_modules
+training/out/
+experiments/detail/out/
+__pycache__/
+.DS_Store
+# 86 MB of close-up pictures for the experiment: kept on disk, too big for the history
+experiments/detail/pictures/
+dist/

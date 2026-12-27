@@ -1,0 +1,30 @@
+{
+  "name": "ai-enhancer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small neural network that gives a real-time three.js game the light and colour of a photograph",
+  "type": "module",
+  "main": "src/enhancer.js",
+  "exports": {
+    ".": "./src/enhancer.js",
+    "./weights": "./weights/enhancer.bin",
+    "./weights/*": "./weights/*"
+  },
+  "files": [
+    "src",
+    "weights/enhancer.bin"
+  ],
+  "scripts": {
+    "example": "vite --open /example/",
+    "test": "node --test"
+  },
+  "peerDependencies": {
+    "postprocessing": "^6.39.6",
+    "three": ">=0.170.0"
+  },
+  "devDependencies": {
+    "postprocessing": "^6.39.6",
+    "three": "^0.170.0",
+    "vite": "^5.4.0"
+  }
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Enhancer example</title>
+<style>
+  body { margin: 0; min-height: 100vh; background: #111317; color: #e8eaee; font: 16px/1.5 system-ui, sans-serif; display: grid; place-content: center; justify-items: center; gap: 14px; }
+  canvas { width: min(96vw, calc((100vh - 120px) * 4 / 3)); height: auto; display: block; }
+  form { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  select, input { font: inherit; accent-color: #f4c430; }
+</style>
+<canvas id="view" width="960" height="720"></canvas>
+<form>
+  <label><input type="checkbox" id="on" checked> AI Enhancer</label>
+  <label>Picture <select id="picture"></select></label>
+  <output id="level"></output>
+</form>
+<script type="module" src="./main.js"></script>
+</html>
